@@ -144,7 +144,7 @@ impl BehaveStatusReport {
 // when we recieve a status report, we add the result to the tree node, so it's processed the
 // next time the tree ticks.
 fn on_behave_status_report(
-    trigger: Trigger<BehaveStatusReport>,
+    trigger: On<BehaveStatusReport>,
     mut commands: Commands,
     mut q_bt: Query<&mut BehaveTree, Without<BehaveFinished>>,
 ) {
@@ -152,7 +152,7 @@ fn on_behave_status_report(
     let Ok(mut bt) = q_bt.get_mut(ctx.behave_entity()) else {
         // This is not necessarily an error - the entity could have been legitimately despawned
         // as part of gameplay logic.
-        debug!("Failed to get bt entity during status report {:?}", trigger);
+        debug!("Failed to get bt entity during status report {:?}", ctx.behave_entity());
         return;
     };
     // remove the waiting trigger component, so the tree will be ticked next time.

@@ -5,7 +5,7 @@ use dyn_clone::DynClone;
 
 /// A wrapper around a user-provided type, which we trigger to test a condition or cause an action.
 #[derive(Event, Debug, Clone)]
-pub struct BehaveTrigger<T: Clone + Send + Sync> {
+pub struct BehaveTrigger<T: Clone + Send + Sync + 'static> {
     pub(crate) inner: T,
     pub(crate) ctx: BehaveCtx,
 }
@@ -106,7 +106,7 @@ mod tests {
         val: Option<MyStruct>,
     }
 
-    fn on_trig(trigger: Trigger<BehaveTrigger<MyStruct>>, mut res: ResMut<TrigRes>) {
+    fn on_trig(trigger: On<BehaveTrigger<MyStruct>>, mut res: ResMut<TrigRes>) {
         res.val = Some(*trigger.event().inner());
     }
 
